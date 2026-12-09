@@ -50,40 +50,36 @@
         button:hover { transform: scale(1.02); }
         .mensaje { margin-top: 1rem; color: #16a34a; display: none; text-align: center; font-weight: 500; }
         .oculto { display: none !important; }
-        .reproductor-info { color: #888; font-size: 0.85rem; margin-bottom: 1.5rem; }
     </style>
 </head>
 <body>
 
-    <!-- Pantalla de Bienvenida -->
     <div class="bienvenida" id="pantallaEntrar">
         <div class="caja">
             <div class="decoracion">✨🌸💐🌸✨</div>
             <h1>¡Tienes una invitación!</h1>
-            <h2>De Myrna Morales Alonzo
-             <h3> Mis XV Años</h2>
+            <h2>De Myrna Morales Alonzo — Mis XV Años</h2>
             <button class="boton-entrar" onclick="abrirInvitacion()">💖 Ver invitación completa</button>
         </div>
     </div>
 
-    <!-- Contenido de la Invitación -->
     <div id="contenidoInvitacion" class="oculto">
         <div class="contenedor">
             <div class="decoracion">✨🌸💐🌸✨</div>
             <h1>¡Mis XV Años!</h1>
             <h2>Myrna Morales Alonzo</h2>
 
-            <!-- Música oculta -->
             <audio id="musica" loop>
                 <source src="https://tonomarcp76-hash.github.io/misxva-os/surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
                 Tu navegador no soporta audio.
             
-            <p class="reproductor-info">🎶 Si la música no suena automáticamente, activa el sonido de tu navegador</p>
+            <p style="color: #888; font-size: 0.85rem; margin-bottom: 1.5rem;">🎶 Al hacer clic empieza la música</p>
             
             <p class="fecha">
                 📅 <strong>Fecha:</strong> 19 de Junio de 2027<br>
-                🕖 <strong>Hora:</strong> 7:00 PM • 18:00 hrs
-                
+                🕖 <strong>Hora:</strong> 7:00 PM
+            </p>
+            
             <p class="lugar">
                 📍 <strong>Lugar:</strong><br>
                 Centro de Exposiciones Papalotla<br>
@@ -96,33 +92,27 @@
             
             <form action="https://formspree.io/f/mbgydrby" method="POST">
                 <label for="nombre">Tu nombre completo *</label>
-                <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre completo">
+                <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
                 
                 <label for="telefono">Teléfono de contacto</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 55 1234 5678">
+                <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
                 
                 <label for="acompanantes">¿Cuántas personas vienen contigo? *</label>
                 <input type="number" id="acompanantes" name="acompanantes" min="0" value="0" required>
                 
                 <button type="submit">✅ Enviar confirmación</button>
-                <p class="mensaje" id="gracias">¡Gracias por confirmar tu asistencia! Nos vemos el gran día 💖</p>
+                <p class="mensaje" id="gracias">¡Gracias por confirmar! 💖</p>
             </form>
         </div>
     </div>
 
     <script>
         function abrirInvitacion() {
-            // Ocultar pantalla de entrada
             document.getElementById('pantallaEntrar').classList.add('oculto');
-            // Mostrar invitación completa
             document.getElementById('contenidoInvitacion').classList.remove('oculto');
-            // Reproducir música
             const musica = document.getElementById('musica');
             musica.volume = 0.5;
-            musica.play().catch(function(error) {
-                console.log("El navegador requiere interacción:", error);
-            });
-            // Actualizar contador
+            musica.play().catch(function(e) { console.log("Audio:", e); });
             actualizarCuenta();
         }
 
@@ -139,7 +129,7 @@
         }
 
         const form = document.querySelector('form');
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', () => {
             setTimeout(() => {
                 document.getElementById('gracias').style.display = 'block';
                 form.reset();
@@ -148,3 +138,4 @@
     </script>
 </body>
 </html>
+
