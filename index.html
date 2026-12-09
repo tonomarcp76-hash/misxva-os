@@ -105,12 +105,17 @@
             document.getElementById('pantallaEntrar').classList.add('oculto');
             document.getElementById('contenidoInvitacion').classList.remove('oculto');
             actualizarCuenta();
+            reproducirMusica();
         }
 
         function reproducirMusica() {
             const musica = document.getElementById('musica');
             musica.volume = 0.4;
-            musica.play();
+            musica.play().catch(function(){
+        document.addEventListener('click', function(){
+        musica.play();
+        }, {once:true});
+        });
         }
 
         function actualizarCuenta() {
@@ -124,6 +129,8 @@
                 document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
             }
         }
-    </script>
+    <audio id="musica" loop>
+<source src="surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
+</script>
 </body>
 </html>
