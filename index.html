@@ -65,8 +65,18 @@
             font-size: 2rem;
             margin-bottom: 1rem;
         }
+        .reproductor {
+            margin-bottom: 1.5rem;
+        }
+        .reproductor p {
+            color: #be185d; 
+            font-size: 0.95rem; 
+            margin-bottom: 0.5rem;
+        }
         audio {
             border-radius: 30px;
+            width: 100%;
+            max-width: 300px;
         }
     </style>
 </head>
@@ -76,11 +86,11 @@
         <h1>¡Mis XV Años!</h1>
         <h2>Myrna Morales Alonzo</h2>
 
-        <!-- 🎵 REPRODUCTOR DE MÚSICA -->
-        <div style="margin-bottom: 1.5rem;">
-            <p style="color: #be185d; font-size: 0.95rem; margin-bottom: 0.5rem;">🎶 Dale play para disfrutar la invitación</p>
-            <audio controls style="width: 100%; max-width: 300px;">
-                <source src="URL_DE_TU_CANCION.mp3" type="audio/mpeg">
+        <!-- 🎵 Reproductor de Música -->
+        <div class="reproductor">
+            <p>🎶 Dale play para disfrutar la invitación</p>
+            <audio controls>
+                <source src="surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
                 Tu navegador no soporta audio.
             
         </div>
@@ -88,7 +98,7 @@
         <p class="fecha">
             📅 19 de Junio de 2027<br>
             🕖 7:00 PM
-            HORARIO DE MISA 18.00
+            HORARIO DE MISA 18:00
         </p>
         
         <p class="lugar">
@@ -139,3 +149,4 @@
     </script>
 </body>
 </html>
+
