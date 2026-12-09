@@ -48,6 +48,18 @@
         .texto { font-size: 1.05rem; color: #374151; text-align: center; line-height: 2; }
         .cuenta { font-size: 1.1rem; color: #be185d; font-weight: 600; margin-top: 1rem; }
         
+        /* Reproductor visible */
+        .reproductor-visible {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f3f4f6;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 320px;
+        }
+        .reproductor-visible p { font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem; }
+        audio { width: 100%; }
+        
         /* Navegación */
         .navegacion {
             position: absolute;
@@ -111,33 +123,27 @@
             font-size: 0.95rem;
         }
         .mensaje { margin-top: 1rem; color: #16a34a; text-align: center; font-weight: 500; display: none; font-size: 0.95rem; }
-        
-        /* Botón de música */
-        .boton-musica {
-            margin-top: 1.2rem;
-            background: #f3f4f6;
-            color: #374151;
-            border: none;
-            padding: 0.55rem 1.1rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        audio { display: none; }
     </style>
 </head>
 <body>
 
 <div class="contenedor">
 
-    <!-- 📖 Diapositiva 1: Bienvenida -->
+    <!-- 📖 Diapositiva 1: Bienvenida con reproductor -->
     <div class="diapositiva activa" id="d1">
         <div class="decoracion">✨🌸💐🌸✨</div>
         <h1>¡Tienes una Invitación!</h1>
         <h2>De Myrna Morales Alonzo — Mis XV Años</h2>
         <p class="texto">Estás invitada/o a celebrar<br>este momento tan especial</p>
-        <div class="decoracion">🎂👑🎈</div>
-        <button class="boton-musica" onclick="reproducirMusica()">🎵 Reproducir música</button>
+        
+        <!-- 🎵 Reproductor con nombre CORRECTO -->
+        <div class="reproductor-visible">
+            <p>🎵 Música de fondo — presiona ▶️:</p>
+            <audio controls loop>
+                <source src="surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio.
+            
+        </div>
     </div>
 
     <!-- 📖 Diapositiva 2: Fecha y Hora -->
@@ -201,12 +207,6 @@
 
 </div>
 
-<!-- 🎵 Música -->
-<audio id="musica" loop>
-    <source src="surprise-media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
-    Tu navegador no soporta audio.
-
-
 <script>
     let actual = 0;
     const total = 4;
@@ -220,7 +220,6 @@
         puntos.forEach(p => p.classList.remove('activo'));
         diapositivas[n].classList.add('activa');
         puntos[n].classList.add('activo');
-        
         btnAnt.disabled = n === 0;
         btnSig.textContent = (n === total - 1) ? 'Finalizar ✅' : 'Siguiente ➡️';
         actual = n;
@@ -232,15 +231,6 @@
 
     function anterior() {
         if (actual > 0) mostrarDiapo(actual - 1);
-    }
-
-    function reproducirMusica() {
-        const musica = document.getElementById('musica');
-        musica.volume = 0.4;
-        musica.play().catch(err => {
-            alert("❌ No se pudo reproducir la música. Verifica que el archivo esté subido correctamente.");
-            console.log("Error de audio:", err);
-        });
     }
 
     function actualizarCuenta() {
@@ -264,13 +254,10 @@
     });
 
     actualizarCuenta();
-    
-    // Avance automático cada 8 segundos
-    setInterval(() => {
-        if (actual < total - 1) siguiente();
-    }, 8000);
+    setInterval(() => { if (actual < total - 1) siguiente(); }, 8000);
 </script>
 
 </body>
 </html>
+
 
