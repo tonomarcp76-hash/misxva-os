@@ -6,127 +6,271 @@
     <title>Mis XV Años — ¡Estás Invitado!</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { 
-            background: linear-gradient(135deg, #ffd6e0, #c7d2fe); 
-            min-height: 100vh; 
-            text-align: center; 
-            padding: 2rem; 
-        }
-        .bienvenida {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        body {
             background: linear-gradient(135deg, #ffd6e0, #c7d2fe);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            z-index: 999;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
-        .caja {
-            background: white; padding: 2.5rem; border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 450px;
+        .contenedor {
+            position: relative;
+            width: 90%;
+            max-width: 520px;
+            height: 80vh;
+            max-height: 620px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
         }
-        .decoracion { font-size: 2rem; margin-bottom: 1rem; }
-        h1 { color: #be185d; font-size: 1.8rem; margin-bottom: 0.5rem; }
-        h2 { color: #6366f1; font-size: 1.2rem; font-weight: 400; margin-bottom: 2rem; }
-        .boton-entrar, .boton-musica {
-            padding: 1rem 2rem; font-size: 1.1rem; border-radius: 50px;
+        .diapositiva {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            pointer-events: none;
+        }
+        .diapositiva.activa {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .decoracion { font-size: 2rem; margin-bottom: 1.2rem; }
+        h1 { color: #be185d; font-size: 1.7rem; text-align: center; margin-bottom: 0.5rem; }
+        h2 { color: #6366f1; font-size: 1.1rem; font-weight: 400; text-align: center; margin-bottom: 1.5rem; }
+        .texto { font-size: 1.05rem; color: #374151; text-align: center; line-height: 2; }
+        .cuenta { font-size: 1.1rem; color: #be185d; font-weight: 600; margin-top: 1rem; }
+        
+        /* Navegación */
+        .navegacion {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+        .nav-btn {
             background: linear-gradient(135deg, #be185d, #6366f1);
-            color: white; border: none; cursor: pointer; font-weight: bold;
-            transition: transform 0.3s; margin: 0.5rem;
-        }
-        .boton-entrar:hover, .boton-musica:hover { transform: scale(1.05); }
-        .contenedor { 
-            background: white; border-radius: 20px; max-width: 500px; 
-            margin: 0 auto; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); 
-        }
-        .fecha { font-size: 1.3rem; color: #4b5563; margin: 1rem 0; line-height: 1.8; }
-        .lugar { color: #6b7280; margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem; }
-        .cuenta { font-size: 1.1rem; color: #be185d; font-weight: 600; margin-bottom: 1.5rem; }
-        form { text-align: left; }
-        label { display: block; margin: 0.8rem 0 0.3rem; color: #374151; font-weight: 500; }
-        input, button { width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #d1d5db; font-size: 1rem; }
-        button[type="submit"] { 
-            background: linear-gradient(135deg, #be185d, #6366f1);
-            color: white; border: none; margin-top: 1.2rem; cursor: pointer; font-weight: 600;
+            color: white;
+            border: none;
+            padding: 0.65rem 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
             transition: transform 0.2s;
         }
-        button[type="submit"]:hover { transform: scale(1.02); }
-        .mensaje { margin-top: 1rem; color: #16a34a; display: none; text-align: center; font-weight: 500; }
-        .oculto { display: none !important; }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .nav-btn:hover:not(:disabled) { transform: scale(1.05); }
+        
+        /* Puntos indicadores */
+        .puntos {
+            position: absolute;
+            bottom: 1.6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .punto {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #ddd;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .punto.activo {
+            background: #be185d;
+            transform: scale(1.2);
+        }
+        
+        /* Formulario */
+        form { width: 100%; max-width: 360px; text-align: left; margin-top: 1rem; }
+        label { display: block; margin: 0.7rem 0 0.3rem; color: #374151; font-weight: 500; font-size: 0.9rem; }
+        input { width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #d1d5db; font-size: 0.95rem; }
+        button[type="submit"] {
+            background: linear-gradient(135deg, #be185d, #6366f1);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+        .mensaje { margin-top: 1rem; color: #16a34a; text-align: center; font-weight: 500; display: none; font-size: 0.95rem; }
+        
+        /* Botón de música */
+        .boton-musica {
+            margin-top: 1.2rem;
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
         audio { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- Pantalla de Bienvenida -->
-    <div class="bienvenida" id="pantallaEntrar">
-        <div class="caja">
-            <div class="decoracion">✨🌸💐🌸✨</div>
-            <h1>¡Tienes una invitación!</h1>
-            <h2>De Myrna Morales Alonzo — Mis XV Años</h2>
-            <button class="boton-entrar" onclick="abrirInvitacion()">💖 Ver invitación</button>
-        </div>
+<div class="contenedor">
+
+    <!-- 📖 Diapositiva 1: Bienvenida -->
+    <div class="diapositiva activa" id="d1">
+        <div class="decoracion">✨🌸💐🌸✨</div>
+        <h1>¡Tienes una Invitación!</h1>
+        <h2>De Myrna Morales Alonzo — Mis XV Años</h2>
+        <p class="texto">Estás invitada/o a celebrar<br>este momento tan especial</p>
+        <div class="decoracion">🎂👑🎈</div>
+        <button class="boton-musica" onclick="reproducirMusica()">🎵 Reproducir música</button>
     </div>
 
-    <!-- Contenido de la Invitación -->
-    <div id="contenidoInvitacion" class="oculto">
-        <div class="contenedor">
-            <div class="decoracion">✨🌸💐🌸✨</div>
-            <h1>¡Mis XV Años!</h1>
-            <h2>Myrna Morales Alonzo</h2>
-            
-            
-                📅 <strong>Fecha:</strong> 19 de Junio de 2027<br>
-                ⛪ <strong>Hora de Misa:</strong> 6:00 PM (18:00 hrs)<br>
-                🕖 <strong>Celebración:</strong> 7:00 PM
-            
-                📍 <strong>Lugar:</strong><br>
-                Centro de Exposiciones Papalotla<br>
-                Estado de México
-
-            <h3>💌 Confirma tu asistencia</h3>
-            
-            <form action="https://formspree.io/f/mbgydrby" method="POST">
-                <label for="nombre">Tu nombre completo *</label>
-                <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
-                
-                <label for="telefono">Teléfono de contacto</label>
-                <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
-                
-                <label for="acompanantes">¿Cuántas personas vienen contigo? *</label>
-                <input type="number" id="acompanantes" name="acompanantes" min="0" value="0" required>
-                
-                <button type="submit">✅ Enviar confirmación</button>
-                <p class="mensaje" id="gracias">¡Gracias por confirmar! 💖</p>
-            </form>
-        </div>
+    <!-- 📖 Diapositiva 2: Fecha y Hora -->
+    <div class="diapositiva" id="d2">
+        <div class="decoracion">🌸💖🌸</div>
+        <h1>¡Mis XV Años!</h1>
+        <h2>Myrna Morales Alonzo</h2>
+        <p class="texto">
+            📅 <strong>Fecha:</strong> 19 de Junio de 2027<br><br>
+            ⛪ <strong>Hora de Misa:</strong> 6:00 PM (18:00 hrs)<br><br>
+            🕖 <strong>Celebración:</strong> 7:00 PM
+        </p>
+        <p class="cuenta" id="cuenta"></p>
     </div>
 
-    <script>
-        function abrirInvitacion() {
-            document.getElementById('pantallaEntrar').classList.add('oculto');
-            document.getElementById('contenidoInvitacion').classList.remove('oculto');
-            actualizarCuenta();
-        }
+    <!-- 📖 Diapositiva 3: Lugar -->
+    <div class="diapositiva" id="d3">
+        <div class="decoracion">📍🏛️</div>
+        <h1>¿Dónde nos vemos?</h1>
+        <p class="texto">
+            <strong>Centro de Exposiciones Papalotla</strong><br><br>
+            Estado de México
+        </p>
+        <div class="decoracion">🌸✨🌸</div>
+    </div>
 
-        function reproducirMusica() {
-            const musica = document.getElementById('musica');
-            musica.volume = 0.4;
-            musica.play().catch(function(err) {
-                alert("❌ No se pudo reproducir la música. Verifica que el archivo se llame EXACTAMENTE: surprise_media-moonlit-reed-waltz-581595.mp3");
-                console.log("Error:", err);
-            });
-        }
+    <!-- 📖 Diapositiva 4: Confirmación -->
+    <div class="diapositiva" id="d4">
+        <div class="decoracion">💌✨</div>
+        <h1>¿Podrás asistir?</h1>
+        <h2>Confirma tu presencia</h2>
+        
+        <form action="https://formspree.io/f/mbgydrby" method="POST">
+            <label for="nombre">Tu nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
+            
+            <label for="telefono">Teléfono de contacto</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
+            
+            <label for="acompanantes">¿Cuántas personas vienen contigo? *</label>
+            <input type="number" id="acompanantes" name="acompanantes" min="0" value="0" required>
+            
+            <button type="submit">✅ Enviar confirmación</button>
+            <p class="mensaje" id="gracias">¡Gracias por confirmar! 💖 ¡Te esperamos!</p>
+        </form>
+    </div>
 
-        function actualizarCuenta() {
-            const evento = new Date('2027-06-19T19:00:00');
-            const hoy = new Date();
-            const diff = evento - hoy;
-            if (diff > 0) {
-                const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
-                document.getElementById('cuenta').textContent = `⏰ Faltan ${dias} días para la celebración`;
-            } else {
-                document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
-            }
+    <!-- Puntos indicadores -->
+    <div class="puntos">
+        <span class="punto activo" onclick="mostrarDiapo(0)"></span>
+        <span class="punto" onclick="mostrarDiapo(1)"></span>
+        <span class="punto" onclick="mostrarDiapo(2)"></span>
+        <span class="punto" onclick="mostrarDiapo(3)"></span>
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="navegacion">
+        <button class="nav-btn" id="btnAnt" onclick="anterior()" disabled>⬅️ Anterior</button>
+        <button class="nav-btn" id="btnSig" onclick="siguiente()">Siguiente ➡️</button>
+    </div>
+
+</div>
+
+<!-- 🎵 Música -->
+<audio id="musica" loop>
+    <source src="surprise-media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+
+
+<script>
+    let actual = 0;
+    const total = 4;
+    const diapositivas = document.querySelectorAll('.diapositiva');
+    const puntos = document.querySelectorAll('.punto');
+    const btnAnt = document.getElementById('btnAnt');
+    const btnSig = document.getElementById('btnSig');
+
+    function mostrarDiapo(n) {
+        diapositivas.forEach(d => d.classList.remove('activa'));
+        puntos.forEach(p => p.classList.remove('activo'));
+        diapositivas[n].classList.add('activa');
+        puntos[n].classList.add('activo');
+        
+        btnAnt.disabled = n === 0;
+        btnSig.textContent = (n === total - 1) ? 'Finalizar ✅' : 'Siguiente ➡️';
+        actual = n;
+    }
+
+    function siguiente() {
+        if (actual < total - 1) mostrarDiapo(actual + 1);
+    }
+
+    function anterior() {
+        if (actual > 0) mostrarDiapo(actual - 1);
+    }
+
+    function reproducirMusica() {
+        const musica = document.getElementById('musica');
+        musica.volume = 0.4;
+        musica.play().catch(err => {
+            alert("❌ No se pudo reproducir la música. Verifica que el archivo esté subido correctamente.");
+            console.log("Error de audio:", err);
+        });
+    }
+
+    function actualizarCuenta() {
+        const evento = new Date('2027-06-19T19:00:00');
+        const hoy = new Date();
+        const diff = evento - hoy;
+        if (diff > 0) {
+            const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('cuenta').textContent = `⏰ Faltan ${dias} días para la celebración`;
+        } else {
+            document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
         }
-    </script>
+    }
+
+    const form = document.querySelector('form');
+    form.addEventListener('submit', () => {
+        setTimeout(() => {
+            document.getElementById('gracias').style.display = 'block';
+            form.reset();
+        }, 600);
+    });
+
+    actualizarCuenta();
+    
+    // Avance automático cada 8 segundos
+    setInterval(() => {
+        if (actual < total - 1) siguiente();
+    }, 8000);
+</script>
+
 </body>
 </html>
 
