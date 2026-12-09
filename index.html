@@ -12,16 +12,30 @@
             text-align: center; 
             padding: 2rem; 
         }
-        .contenedor { 
-            background: white; 
-            border-radius: 20px; 
-            max-width: 500px; 
-            margin: 0 auto; 
-            padding: 2.5rem; 
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1); 
+        .bienvenida {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ffd6e0, #c7d2fe);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 999;
         }
-        h1 { color: #be185d; font-size: 2rem; margin-bottom: 0.5rem; }
-        h2 { color: #6366f1; font-weight: 400; margin-bottom: 1rem; font-size: 1.4rem; }
+        .caja {
+            background: white; padding: 2.5rem; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 450px;
+        }
+        .decoracion { font-size: 2rem; margin-bottom: 1rem; }
+        h1 { color: #be185d; font-size: 1.8rem; margin-bottom: 0.5rem; }
+        h2 { color: #6366f1; font-size: 1.2rem; font-weight: 400; margin-bottom: 2rem; }
+        .boton-entrar {
+            padding: 1rem 2rem; font-size: 1.1rem; border-radius: 50px;
+            background: linear-gradient(135deg, #be185d, #6366f1);
+            color: white; border: none; cursor: pointer; font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .boton-entrar:hover { transform: scale(1.05); }
+        .contenedor { 
+            background: white; border-radius: 20px; max-width: 500px; 
+            margin: 0 auto; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); 
+        }
         .fecha { font-size: 1.3rem; color: #4b5563; margin: 1rem 0; line-height: 1.8; }
         .lugar { color: #6b7280; margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem; }
         .cuenta { font-size: 1.1rem; color: #be185d; font-weight: 600; margin-bottom: 1.5rem; }
@@ -29,52 +43,42 @@
         label { display: block; margin: 0.8rem 0 0.3rem; color: #374151; font-weight: 500; }
         input, button { width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #d1d5db; font-size: 1rem; }
         button { 
-            background: linear-gradient(135deg, #be185d, #6366f1); 
-            color: white; border: none; margin-top: 1.2rem; cursor: pointer; font-weight: 600; transition: transform 0.2s; 
+            background: linear-gradient(135deg, #be185d, #6366f1);
+            color: white; border: none; margin-top: 1.2rem; cursor: pointer; font-weight: 600;
+            transition: transform 0.2s;
         }
         button:hover { transform: scale(1.02); }
         .mensaje { margin-top: 1rem; color: #16a34a; display: none; text-align: center; font-weight: 500; }
-        .decoracion { font-size: 2rem; margin-bottom: 1rem; }
-        .bienvenida {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, #ffd6e0, #c7d2fe);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            z-index: 999;
-        }
-        .boton-entrar {
-            padding: 1rem 2rem; font-size: 1.2rem; border-radius: 50px;
-            background: linear-gradient(135deg, #be185d, #6366f1);
-            color: white; border: none; cursor: pointer; font-weight: bold; margin-top: 2rem;
-        }
-        .boton-entrar:hover { transform: scale(1.05); }
-        .oculto { display: none; }
+        .oculto { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- Pantalla de entrada -->
+    <!-- Pantalla de Bienvenida -->
     <div class="bienvenida" id="pantallaEntrar">
-        <div class="decoracion">✨🌸💐🌸✨</div>
-        <h1 style="color: #be185d;">¡Tienes una invitación!</h1>
-        <p style="color: #6366f1; font-size: 1.2rem; margin: 1rem 0;">Myrna Morales Alonzo — Mis XV Años</p>
-        <button class="boton-entrar" onclick="abrirInvitacion()">💖 Ver invitación y escuchar música</button>
+        <div class="caja">
+            <div class="decoracion">✨🌸💐🌸✨</div>
+            <h1>¡Tienes una invitación!</h1>
+            <h2>Myrna Morales Alonzo — Mis XV Años</h2>
+            <button class="boton-entrar" onclick="abrirInvitacion()">💖 Ver invitación y escuchar música</button>
+        </div>
     </div>
 
-    <!-- Contenido de la invitación -->
+    <!-- Contenido de la Invitación -->
     <div id="contenidoInvitacion" class="oculto">
         <div class="contenedor">
             <div class="decoracion">✨🌸💐🌸✨</div>
             <h1>¡Mis XV Años!</h1>
             <h2>Myrna Morales Alonzo</h2>
 
-            <!-- Audio oculto -->
+            <!-- Música oculta -->
             <audio id="musica" loop>
                 <source src="https://tonomarcp76-hash.github.io/misxva-os/surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
-            
+                Tu navegador no soporta audio.
             
             <p class="fecha">
                 📅 19 de Junio de 2027<br>
-                🕖 7:00 PM HORARIO DE MISA 18:00
+                🕖 7:00 PM MISA 18:00
             </p>
             
             <p class="lugar">
@@ -105,14 +109,16 @@
     <script>
         function abrirInvitacion() {
             // Ocultar pantalla de entrada
-            document.getElementById('pantallaEntrar').style.display = 'none';
+            document.getElementById('pantallaEntrar').classList.add('oculto');
             // Mostrar invitación
-            document.getElementById('contenidoInvitacion').style.display = 'block';
+            document.getElementById('contenidoInvitacion').classList.remove('oculto');
             // Reproducir música
             const musica = document.getElementById('musica');
             musica.volume = 0.5;
-            musica.play();
-            // Contador
+            musica.play().catch(function(error) {
+                console.log("Error de reproducción:", error);
+            });
+            // Actualizar contador
             actualizarCuenta();
         }
 
