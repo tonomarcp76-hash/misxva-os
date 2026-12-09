@@ -148,7 +148,7 @@
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 2: Fecha y Hora -->
+    <!-- 📖 Diapositiva 2: Fecha y Hora + Cuenta regresiva -->
     <div class="diapositiva" id="d2">
         <div class="decoracion">🌸💖🌸</div>
         <h1>¡Mis XV Años!</h1>
@@ -161,7 +161,7 @@
         <p class="cuenta" id="cuenta"></p>
     </div>
 
-    <!-- 📖 Diapositiva 3: LUGAR con dirección completa -->
+    <!-- 📖 Diapositiva 3: LUGAR con dirección y mapa -->
     <div class="diapositiva" id="d3">
         <div class="decoracion">📍🏛️</div>
         <h1>¿Dónde nos vemos?</h1>
@@ -238,15 +238,22 @@
         if (actual > 0) mostrarDiapo(actual - 1);
     }
 
+    // ✅ Cuenta regresiva que se calcula automáticamente
     function actualizarCuenta() {
         const evento = new Date('2027-06-19T19:00:00');
         const hoy = new Date();
-        const diff = evento - hoy;
+        // Reseteamos la hora de hoy a medianoche para contar días completos
+        const hoyMedianoche = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+        const eventoMedianoche = new Date(evento.getFullYear(), evento.getMonth(), evento.getDate());
+        const diff = eventoMedianoche - hoyMedianoche;
+        
         if (diff > 0) {
             const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
             document.getElementById('cuenta').textContent = `⏰ Faltan ${dias} días para la celebración`;
-        } else {
+        } else if (diff === 0) {
             document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
+        } else {
+            document.getElementById('cuenta').textContent = '✨ ¡Ya pasó! Gracias por acompañarnos';
         }
     }
 
@@ -258,10 +265,17 @@
         }, 600);
     });
 
+    // Calcula al cargar la página
     actualizarCuenta();
+    
+    // ✅ Actualiza cada hora por si alguien deja la página abierta
+    setInterval(actualizarCuenta, 3600000);
+    
+    // Avance automático de diapositivas cada 8 segundos
     setInterval(() => { if (actual < total - 1) siguiente(); }, 8000);
 </script>
 
 </body>
 </html>
+
 
