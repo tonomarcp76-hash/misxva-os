@@ -35,6 +35,22 @@
         .texto a:hover { text-decoration: underline; }
         .cuenta { font-size: 1.1rem; color: #be185d; font-weight: 600; margin-top: 1rem; }
         
+        /* 🎵 Botón de música */
+        .boton-musica {
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #be185d, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+        .boton-musica:hover { transform: scale(1.05); }
+        .boton-musica.encendido { background: linear-gradient(135deg, #6366f1, #be185d); }
+        
         /* Formulario */
         form { width: 100%; max-width: 360px; text-align: left; margin-top: 1rem; }
         label { display: block; margin: 0.7rem 0 0.3rem; color: #374151; font-weight: 500; font-size: 0.9rem; }
@@ -58,12 +74,17 @@
 
 <div class="contenedor">
 
-    <!-- 📖 Diapositiva 1: Bienvenida -->
+    <!-- 📖 Diapositiva 1: Bienvenida con botón de música -->
     <div class="diapositiva" id="d1">
         <div class="decoracion">✨🌸💐🌸✨</div>
         <h1>¡Tienes una Invitación!</h1>
         <h2>De Myrna Morales Alonzo — Mis XV Años</h2>
         <p class="texto">Estás invitada/o a celebrar<br>este momento tan especial</p>
+        
+        <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
+        <audio id="musica" loop>
+            <source src="https://tonomarcp76-hash.github.io/misxva-os/surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
+        
     </div>
 
     <!-- 📖 Diapositiva 2: Fecha y Hora + Cuenta regresiva -->
@@ -166,6 +187,23 @@
 </div>
 
 <script>
+    // 🎵 Control de la música
+    const musica = document.getElementById('musica');
+    const btnMusica = document.getElementById('btnMusica');
+    musica.volume = 0.35;
+
+    btnMusica.addEventListener('click', function() {
+        if (musica.paused) {
+            musica.play();
+            btnMusica.textContent = '🎵 Pausar música';
+            btnMusica.classList.add('encendido');
+        } else {
+            musica.pause();
+            btnMusica.textContent = '🎵 Reproducir música';
+            btnMusica.classList.remove('encendido');
+        }
+    });
+
     // ✅ Cuenta regresiva que se calcula automáticamente
     function actualizarCuenta() {
         const evento = new Date('2027-06-19T19:00:00');
@@ -202,4 +240,3 @@
 
 </body>
 </html>
-
