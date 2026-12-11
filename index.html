@@ -56,23 +56,6 @@
             border-radius: 12px;
         }
         
-        /* Botón de música */
-        .boton-musica {
-            display: block;
-            margin: 1.5rem auto;
-            padding: 0.8rem 1.5rem;
-            background: linear-gradient(135deg, #b8860b, #d4af37);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            cursor: pointer;
-            font-weight: 600;
-            transition: transform 0.3s;
-        }
-        .boton-musica:hover { transform: scale(1.05); }
-        .boton-musica.encendido { background: linear-gradient(135deg, #d4af37, #b8860b); }
-        
         /* Formulario */
         form { width: 100%; max-width: 360px; margin: 0 auto; margin-top: 1rem; }
         label { display: block; margin: 0.7rem 0 0.3rem; color: #4a3f2a; font-weight: 500; font-size: 0.9rem; }
@@ -105,12 +88,6 @@
 El próximo 16 de junio de 2027
 cumpliré 15 años de vida,
 y quiero que tú estés ahí conmigo.</p>
-        
-        <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
-        <audio id="musica" loop preload="auto">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-            Tu navegador no soporta audio.
-        
     </div>
 
     <!-- Sección 2: Fecha y Hora -->
@@ -198,19 +175,21 @@ con mucho cariño se recibirá. 💖</p>
 
 </div>
 
-<script>
-    // Música con enlace externo confiable
-    const musica = document.getElementById('musica');
-    const btnMusica = document.getElementById('btnMusica');
-    musica.volume = 0.35;
+<audio id="musica" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 
-    btnMusica.addEventListener('click', function() {
-        musica.play().then(() => {
-            btnMusica.textContent = '🎵 Pausar música';
-            btnMusica.classList.add('encendido');
-        }).catch(error => {
-            alert('⚠️ No se pudo reproducir. Intenta nuevamente.');
-        });
+
+<script>
+    const musica = document.getElementById('musica');
+    musica.volume = 0.35;
+    let musicaYaSonando = false;
+
+    // Al dar clic en CUALQUIER parte de la página, se activa la música
+    document.addEventListener('click', function() {
+        if (!musicaYaSonando) {
+            musica.play();
+            musicaYaSonando = true;
+        }
     });
 
     // Cuenta regresiva
@@ -243,6 +222,5 @@ con mucho cariño se recibirá. 💖</p>
 
 </body>
 </html>
-
 
 
