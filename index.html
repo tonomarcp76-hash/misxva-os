@@ -14,10 +14,11 @@
             width: 90%;
             max-width: 520px;
             margin: 3rem auto;
-            background: white;
+            background: #fff9f0;
             border-radius: 24px;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            box-shadow: 0 15px 50px rgba(184, 134, 11, 0.15);
             overflow: hidden;
+            min-height: 100vh;
         }
         .diapositiva {
             width: 100%;
@@ -28,145 +29,121 @@
             justify-content: center;
             min-height: 100vh;
             position: relative;
-            overflow: hidden;
         }
-        /* Imagen de fondo por diapositiva */
-        #d1 {
-            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
+        .decoracion { font-size: 2.5rem; margin-bottom: 1rem; }
+        h1 { color: #b8860b; font-size: 1.8rem; text-align: center; margin-bottom: 0.5rem; }
+        h2 { color: #d4af37; font-size: 1.2rem; font-weight: 500; text-align: center; margin-bottom: 2rem; }
+        .texto {
+            font-size: 1.1rem;
+            color: #4a3f2a;
+            text-align: center;
+            line-height: 1.8;
+            min-height: 6rem;
+            padding: 0 1rem;
+            white-space: pre-wrap;
         }
-        #d2 {
-            background: url('https://images.unsplash.com/photo-1529634806950-089590f831bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
+        .cuenta {
+            font-size: 1.1rem;
+            color: #b8860b;
+            font-weight: 600;
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            background: #fff8dc;
+            border-radius: 12px;
         }
-        #d3 {
-            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
-        }
-        #d4 {
-            background: url('https://images.unsplash.com/photo-1529634806950-089590f831bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
-        }
-        #d5 {
-            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
-        }
-        #d6 {
-            background: url('https://images.unsplash.com/photo-1529634806950-089590f831bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
-        }
-        #d7 {
-            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
-        }
-        #d8 {
-            background: url('https://images.unsplash.com/photo-1529634806950-089590f831bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') center/cover no-repeat;
-        }
-        /* Capa oscura para que el texto se lea bien */
-        .diapositiva::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(255,255,255,0.85);
-            z-index: 0;
-        }
-        .diapositiva > * {
-            position: relative;
-            z-index: 1;
-        }
-        .decoracion { font-size: 2rem; margin-bottom: 1.2rem; }
-        h1 { color: #b8860b; font-size: 1.7rem; text-align: center; margin-bottom: 0.5rem; }
-        h2 { color: #d4af37; font-size: 1.1rem; font-weight: 400; text-align: center; margin-bottom: 1.5rem; }
-        .texto { font-size: 1rem; color: #374151; text-align: center; line-height: 1.9; min-height: 2rem; }
-        .texto a { color: #b8860b; text-decoration: none; font-weight: 500; }
-        .texto a:hover { text-decoration: underline; }
-        .cuenta { font-size: 1.1rem; color: #b8860b; font-weight: 600; margin-top: 1rem; }
-        
         /* Efecto de escritura */
         .texto-escribiendo {
             border-right: 2px solid #b8860b;
             padding-right: 5px;
-            white-space: pre-wrap;
         }
-        
-        /* 🎵 Botón de música */
+        /* Botón de música */
         .boton-musica {
             margin-top: 1.5rem;
-            padding: 0.8rem 1.5rem;
+            padding: 0.8rem 2rem;
             background: linear-gradient(135deg, #b8860b, #d4af37);
             color: white;
             border: none;
             border-radius: 50px;
             font-size: 1rem;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
             transition: transform 0.3s;
         }
         .boton-musica:hover { transform: scale(1.05); }
         .boton-musica.encendido { background: linear-gradient(135deg, #d4af37, #b8860b); }
-        
         /* Formulario */
-        form { width: 100%; max-width: 360px; text-align: left; margin-top: 1rem; }
-        label { display: block; margin: 0.7rem 0 0.3rem; color: #374151; font-weight: 500; font-size: 0.9rem; }
-        input { width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #d1d5db; font-size: 0.95rem; }
+        form { width: 100%; max-width: 360px; text-align: left; margin-top: 2rem; }
+        label { display: block; margin: 0.8rem 0 0.3rem; color: #4a3f2a; font-weight: 500; font-size: 0.95rem; }
+        input {
+            width: 100%; padding: 0.8rem; border-radius: 8px;
+            border: 1px solid #d4af37; font-size: 1rem;
+            background: #fff;
+        }
         button[type="submit"] {
             background: linear-gradient(135deg, #b8860b, #d4af37);
             color: white;
             border: none;
-            padding: 0.75rem;
+            padding: 0.9rem;
             border-radius: 8px;
-            margin-top: 1rem;
+            margin-top: 1.2rem;
             cursor: pointer;
             font-weight: 600;
             width: 100%;
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
-        .mensaje { margin-top: 1rem; color: #16a34a; text-align: center; font-weight: 500; display: none; font-size: 0.95rem; }
-        
-        /* Diapositivas ocultas al inicio */
+        .mensaje {
+            margin-top: 1rem; color: #16a34a; text-align: center;
+            font-weight: 500; display: none; font-size: 1rem;
+        }
+        /* Diapositivas */
         .diapositiva { display: none; }
         .diapositiva.activa { display: flex; }
-        
-        /* Botones de navegación */
-        .navegacion {
-            display: flex;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
+        /* Navegación */
+        .navegacion { display: flex; gap: 1rem; margin-top: 2rem; }
         .nav-btn {
-            padding: 0.6rem 1.2rem;
+            padding: 0.7rem 1.3rem;
             background: #fff8dc;
             color: #b8860b;
             border: 1px solid #d4af37;
             border-radius: 25px;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            font-weight: 500;
             transition: background 0.3s;
         }
         .nav-btn:hover { background: #ffe4b5; }
-        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     </style>
 </head>
 <body>
 
 <div class="contenedor">
 
-    <!-- 📖 Diapositiva 1: Bienvenida con imagen de quinceañera dorada -->
+    <!-- Diapositiva 1: Bienvenida -->
     <div class="diapositiva activa" id="d1">
         <div class="decoracion">✨🌸💐🌸✨</div>
         <h1>¡Estás Invitada!</h1>
         <h2>Mis XV Años</h2>
-        <p class="texto" id="texto-bienvenida"></p>
-        
+        <p class="texto" id="texto-bienvenida">¡Hola! Soy Myrna Morales Alonzo.
+El próximo 16 de junio de 2027
+cumpliré 15 años de vida,
+y quiero que tú estés ahí conmigo.</p>
         <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
         <audio id="musica" loop preload="auto">
-            <source src="Chayanne%20-%20Tiempo%20De%20Vals%20Video%20Oficial.mp3" type="audio/mpeg">
+            <source src="Chayanne - Tiempo De Vals Video Oficial.mp3" type="audio/mpeg">
             Tu navegador no soporta audio.
         
-        
         <div class="navegacion">
-            <button class="nav-btn" id="sigBtn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
+            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 2: Fecha y Hora -->
+    <!-- Diapositiva 2: Fecha y Hora -->
     <div class="diapositiva" id="d2">
         <div class="decoracion">🌸💖🌸</div>
         <h1>📅 La Fecha</h1>
-        <p class="texto" id="texto-fecha"></p>
+        <p class="texto" id="texto-fecha">📅 Fecha: 16 de Junio de 2027
+⛪ Misa: 6:00 PM
+🎉 Celebración: 7:00 PM</p>
         <p class="cuenta" id="cuenta"></p>
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
@@ -174,82 +151,88 @@
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 3: Lugar -->
+    <!-- Diapositiva 3: Lugar -->
     <div class="diapositiva" id="d3">
         <div class="decoracion">📍🏛️</div>
         <h1>¿Dónde?</h1>
-        <p class="texto" id="texto-lugar"></p>
-        <a href="https://www.google.com.mx/maps/place/Sal%C3%B3n+de+Exposiciones+Municipal/@19.5650801,-98.8592286,17z/data=!4m10!1m2!2m1!1scentro+de+convenciones+papalotla!3m6!1s0x85d1e99ce8797f59:0x878f456a79fe6e8f!8m2!3d19.5657485!4d-98.8562118!15sCiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYVoiIiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYZIBC2V2ZW50X3ZlbnVlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ4YVpsZ3lkek5hZWxwSVpXMTNNMkp0VG5OUk1XTXdXak5vUjJKSVl4QULgAQD6AQQIABBG!16s%2Fg%2F11m9mv8xxr?entry=ttu" target="_blank" style="margin-top:1rem;display:inline-block;padding:0.6rem 1.2rem;background:#b8860b;color:white;border-radius:25px;text-decoration:none;">🗺️ Ver en Google Maps</a>
+        <p class="texto" id="texto-lugar">📍 Salón de Exposiciones Municipal
+Centro de Exposiciones Papalotla
+Papalotla, Estado de México</p>
+        <a href="https://www.google.com.mx/maps/place/Sal%C3%B3n+de+Exposiciones+Municipal/@19.5650801,-98.8592286,17z/" target="_blank" style="margin-top:1rem;display:inline-block;padding:0.7rem 1.3rem;background:#b8860b;color:white;border-radius:25px;text-decoration:none;font-weight:500;">🗺️ Ver en Google Maps</a>
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
             <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 4: Código de Vestimenta -->
+    <!-- Diapositiva 4: Código de Vestimenta -->
     <div class="diapositiva" id="d4">
         <div class="decoracion">👗👔</div>
         <h1>Código de Vestimenta</h1>
-        <p class="texto" id="texto-vestimenta"></p>
+        <p class="texto" id="texto-vestimenta">👗 Elegante Formal
+Vestidos largos, trajes y esmoquin.
+Agradecemos no usar colores blanco ni crema.</p>
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
             <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 5: Menciones Especiales -->
+    <!-- Diapositiva 5: Con cariño -->
     <div class="diapositiva" id="d5">
         <div class="decoracion">💛🙏</div>
         <h1>Con todo mi cariño</h1>
-        <p class="texto" id="texto-cariño"></p>
+        <p class="texto" id="texto-cariño">Gracias a mis papás, familia y amigos
+por acompañarme en cada paso de este sueño.
+¡Cada uno de ustedes hace esto especial!</p>
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
             <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 6: Itinerario -->
+    <!-- Diapositiva 6: Itinerario -->
     <div class="diapositiva" id="d6">
         <div class="decoracion">⏰📋</div>
         <h1>El Programa</h1>
-        <p class="texto" id="texto-itinerario"></p>
+        <p class="texto" id="texto-itinerario">⛪ 6:00 PM — Santa Misa
+📸 6:45 PM — Sesión de Fotos
+🎉 7:00 PM — Inicio de la Celebración
+🎂 8:30 PM — La Torta</p>
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
             <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 7: Mesa de Regalos -->
+    <!-- Diapositiva 7: Mesa de Regalos -->
     <div class="diapositiva" id="d7">
-        <div class="decoracion">🎁💝</point>
+        <div class="decoracion">🎁💝</div>
         <h1>Mesa de Regalos</h1>
-        <p class="texto" id="texto-regalos"></p>
+        <p class="texto" id="texto-regalos">Tu presencia es el regalo más valioso para mí.
+Sin embargo, si deseas obsequiarme algo,
+con mucho cariño se recibirá. 💖</p>
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
             <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
         </div>
     </div>
 
-    <!-- 📖 Diapositiva 8: Confirmación -->
+    <!-- Diapositiva 8: Confirmación -->
     <div class="diapositiva" id="d8">
         <div class="decoracion">💌✨</div>
         <h1>¿Podrás asistir?</h1>
         <h2>Confirma tu presencia</h2>
-        
         <form action="https://formspree.io/f/mbgydrby" method="POST">
             <label for="nombre">Tu nombre completo *</label>
             <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
-            
             <label for="telefono">Teléfono de contacto</label>
             <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
-            
             <label for="acompanantes">¿Cuántas personas vienen contigo? *</label>
             <input type="number" id="acompanantes" name="acompanantes" min="0" value="0" required>
-            
             <button type="submit">✅ Enviar confirmación</button>
             <p class="mensaje" id="gracias">¡Gracias por confirmar! 💖 ¡Te esperamos!</p>
         </form>
-        
         <div class="navegacion">
             <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
         </div>
@@ -258,65 +241,23 @@
 </div>
 
 <script>
-    // 📝 Textos para cada diapositiva
-    const textos = {
-        bienvenida: "¡Hola! Soy Myrna Morales Alonzo.\nEl próximo 19 de junio de 2027\ncumpliré 15 años de vida,\ny quiero que tú estés ahí conmigo.",
-        fecha: "📅 Fecha: 19 de Junio de 2027\n⛪ Misa: 6:00 PM\n🎉 Celebración: 7:00 PM",
-        lugar: "📍 Salón de Exposiciones Municipal\nC. Hidalgo No. 23, Col. Belem\nPapalotla, Estado de México",
-        vestimenta: "👗 Elegante Formal\nVestidos largos, trajes y esmoquin.\nAgradecemos no usar colores blanco ni crema.",
-        cariño: "Gracias a mis papás, familia y amigos\npor acompañarme en cada paso de este sueño.\n¡Cada uno de ustedes hace esto posible!",
-        itinerario: "⛪ 6:00 PM — Santa Misa\n📸 6:45 PM — Sesión de Fotos\n🎉 7:00 PM — Inicio de la Celebración\n🎂 8:30 PM — Pastel",
-        regalos: "Tu presencia es el regalo más valioso para mí.\nSin embargo, si deseas obsequiarme algo,\ncon mucho cariño se recibirá. 💖"
-    };
-
     let diapositivaActual = 0;
     const totalDiapositivas = 8;
-    
-    // ✍️ Función de efecto de escritura
-    function escribirTexto(elementoId, texto, velocidad = 40) {
-        const elemento = document.getElementById(elementoId);
-        elemento.innerHTML = '';
-        elemento.classList.add('texto-escribiendo');
-        let i = 0;
-        
-        function escribir() {
-            if (i < texto.length) {
-                elemento.innerHTML += texto.charAt(i);
-                i++;
-                setTimeout(escribir, velocidad);
-            } else {
-                elemento.classList.remove('texto-escribiendo');
-            }
-        }
-        escribir();
-    }
 
-    // 📖 Cambiar diapositiva
     function cambiarDiapositiva(direccion) {
         // Ocultar actual
         document.getElementById(`d${diapositivaActual + 1}`).classList.remove('activa');
-        
         // Calcular nueva
         diapositivaActual += direccion;
         if (diapositivaActual < 0) diapositivaActual = 0;
         if (diapositivaActual >= totalDiapositivas) diapositivaActual = totalDiapositivas - 1;
-        
         // Mostrar nueva
         document.getElementById(`d${diapositivaActual + 1}`).classList.add('activa');
-        
-        // Escribir texto de la diapositiva
-        switch(diapositivaActual) {
-            case 0: escribirTexto('texto-bienvenida', textos.bienvenida); break;
-            case 1: escribirTexto('texto-fecha', textos.fecha); actualizarCuenta(); break;
-            case 2: escribirTexto('texto-lugar', textos.lugar); break;
-            case 3: escribirTexto('texto-vestimenta', textos.vestimenta); break;
-            case 4: escribirTexto('texto-cariño', textos.cariño); break;
-            case 5: escribirTexto('texto-itinerario', textos.itinerario); break;
-            case 6: escribirTexto('texto-regalos', textos.regalos); break;
-        }
+        // Actualizar cuenta regresiva en diapositiva 2
+        if (diapositivaActual === 1) actualizarCuenta();
     }
 
-    // 🎵 Control de la música
+    // Música
     const musica = document.getElementById('musica');
     const btnMusica = document.getElementById('btnMusica');
     musica.volume = 0.35;
@@ -326,254 +267,11 @@
             btnMusica.textContent = '🎵 Pausar música';
             btnMusica.classList.add('encendido');
         }).catch(error => {
-            alert('⚠️ No se pudo reproducir. Asegúrate de subir el archivo "Chayanne - Tiempo De Vals Video Oficial.mp3" a tu repositorio.');
+            alert('⚠️ Asegúrate de que el archivo de música esté subido en tu repositorio.');
         });
     });
 
-    // ✅ Cuenta regresiva
-    function actualizarCuenta() {
-        const evento = new Date('2027-06-19T19:00:00');
-        const hoy = new Date();
-        const diff = evento - hoy;
-        
- 2rem; }
-        .texto a { color: #b8860b; text-decoration: none; font-weight: 500; }
-        .texto a:hover { text-decoration: underline; }
-        .cuenta { font-size: 1.1rem; color: #b8860b; font-weight: 600; margin-top: 1rem; }
-        
-        /* Efecto de escritura */
-        .texto-escribiendo {
-            border-right: 2px solid #b8860b;
-            padding-right: 5px;
-            white-space: pre-wrap;
-        }
-        
-        /* Botón de música */
-        .boton-musica {
-            margin-top: 1.5rem;
-            padding: 0.8rem 1.5rem;
-            background: linear-gradient(135deg, #b8860b, #d4af37);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            cursor: pointer;
-            font-weight: 500;
-            transition: transform 0.3s;
-        }
-        .boton-musica:hover { transform: scale(1.05); }
-        .boton-musica.encendido { background: linear-gradient(135deg, #d4af37, #b8860b); }
-        
-        /* Formulario */
-        form { width: 100%; max-width: 360px; text-align: left; margin-top: 1rem; }
-        label { display: block; margin: 0.7rem 0 0.3rem; color: #374151; font-weight: 500; font-size: 0.9rem; }
-        input { width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #d1d5db; font-size: 0.95rem; }
-        button[type="submit"] {
-            background: linear-gradient(135deg, #b8860b, #d4af37);
-            color: white;
-            border: none;
-            padding: 0.75rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            cursor: pointer;
-            font-weight: 600;
-            width: 100%;
-            font-size: 0.95rem;
-        }
-        .mensaje { margin-top: 1rem; color: #16a34a; text-align: center; font-weight: 500; display: none; font-size: 0.95rem; }
-        
-        /* Diapositivas */
-        .diapositiva { display: none; }
-        .diapositiva.activa { display: flex; }
-        
-        /* Navegación */
-        .navegacion { display: flex; gap: 1rem; margin-top: 2rem; }
-        .nav-btn {
-            padding: 0.6rem 1.2rem;
-            background: #fff8dc;
-            color: #b8860b;
-            border: 1px solid #d4af37;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: background 0.3s;
-        }
-        .nav-btn:hover { background: #ffe4b5; }
-        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    </style>
-</head>
-<body>
-
-<div class="contenedor">
-
-    <!-- Diapositiva 1 -->
-    <div class="diapositiva activa" id="d1">
-        <div class="decoracion">✨🌸💐🌸✨</div>
-        <h1>¡Estás Invitada!</h1>
-        <h2>Mis XV Años</h2>
-        <p class="texto" id="texto-bienvenida"></p>
-        <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
-        <audio id="musica" loop preload="auto">
-            <source src="Chayanne%20-%20Tiempo%20De%20Vals%20Video%20Oficial.mp3" type="audio/mpeg">
-            Tu navegador no soporta audio.
-        
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 2 -->
-    <div class="diapositiva" id="d2">
-        <div class="decoracion">🌸💖🌸</div>
-        <h1>📅 La Fecha</h1>
-        <p class="texto" id="texto-fecha"></p>
-        <p class="cuenta" id="cuenta"></p>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 3 -->
-    <div class="diapositiva" id="d3">
-        <div class="decoracion">📍🏛️</div>
-        <h1>¿Dónde?</h1>
-        <p class="texto" id="texto-lugar"></p>
-        <a href="https://www.google.com.mx/maps/place/Sal%C3%B3n+de+Exposiciones+Municipal/@19.5650801,-98.8592286,17z/data=!4m10!1m2!2m1!1scentro+de+convenciones+papalotla!3m6!1s0x85d1e99ce8797f59:0x878f456a79fe6e8f!8m2!3d19.5657485!4d-98.8562118!15sCiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYVoiIiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYQ" target="_blank" style="margin-top:1rem;display:inline-block;padding:0.6rem 1.2rem;background:#b8860b;color:white;border-radius:25px;text-decoration:none;">🗺️ Ver en Google Maps</a>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 4 -->
-    <div class="diapositiva" id="d4">
-        <div class="decoracion">👗👔</div>
-        <h1>Código de Vestimenta</h1>
-        <p class="texto" id="texto-vestimenta"></p>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 5 -->
-    <div class="diapositiva" id="d5">
-        <div class="decoracion">💛🙏</div>
-        <h1>Con todo mi cariño</h1>
-        <p class="texto" id="texto-cariño"></p>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 6 -->
-    <div class="diapositiva" id="d6">
-        <div class="decoracion">⏰📋</div>
-        <h1>El Programa</h1>
-        <p class="texto" id="texto-itinerario"></p>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 7 -->
-    <div class="diapositiva" id="d7">
-        <div class="decoracion">🎁💝</div>
-        <h1>Mesa de Regalos</h1>
-        <p class="texto" id="texto-regalos"></p>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-            <button class="nav-btn" onclick="cambiarDiapositiva(1)">Siguiente →</button>
-        </div>
-    </div>
-
-    <!-- Diapositiva 8 -->
-    <div class="diapositiva" id="d8">
-        <div class="decoracion">💌✨</div>
-        <h1>¿Podrás asistir?</h1>
-        <h2>Confirma tu presencia</h2>
-        <form action="https://formspree.io/f/mbgydrby" method="POST">
-            <label for="nombre">Tu nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre">
-            <label for="telefono">Teléfono de contacto</label>
-            <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
-            <label for="acompanantes">¿Cuántas personas vienen contigo? *</label>
-            <input type="number" id="acompanantes" name="acompanantes" min="0" value="0" required>
-            <button type="submit">✅ Enviar confirmación</button>
-            <p class="mensaje" id="gracias">¡Gracias por confirmar! 💖 ¡Te esperamos!</p>
-        </form>
-        <div class="navegacion">
-            <button class="nav-btn" onclick="cambiarDiapositiva(-1)">← Anterior</button>
-        </div>
-    </div>
-
-</div>
-
-<script>
-    const textos = {
-        bienvenida: "¡Hola! Soy Myrna Morales Alonzo.\nEl próximo 16 de junio de 2027\ncumpliré 15 años de vida,\ny quiero que tú estés ahí conmigo.",
-        fecha: "📅 Fecha: 16 de Junio de 2027\n⛪ Misa: 6:00 PM\n🎉 Celebración: 7:00 PM",
-        lugar: "📍 Salón de Exposiciones Municipal\nC. Hidalgo No. 23, Col. Belem\nPapalotla, Estado de México",
-        vestimenta: "👗 Elegante Formal\nVestidos largos, trajes y esmoquin.\nAgradecemos no usar colores blanco ni crema.",
-        cariño: "Gracias a mis papás, familia y amigos\npor acompañarme en cada paso de este sueño.\n¡Cada uno de ustedes hace esto posible!",
-        itinerario: "⛪ 6:00 PM — Santa Misa\n📸 6:45 PM — Sesión de Fotos\n🎉 7:00 PM — Inicio de la Celebración\n🎂 8:30 PM — La Torta",
-        regalos: "Tu presencia es el regalo más valioso para mí.\nSin embargo, si deseas obsequiarme algo,\ncon mucho cariño se recibirá. 💖"
-    };
-
-    let diapositivaActual = 0;
-    const totalDiapositivas = 8;
-    
-    function escribirTexto(elementoId, texto, velocidad = 40) {
-        const elemento = document.getElementById(elementoId);
-        elemento.innerHTML = '';
-        elemento.classList.add('texto-escribiendo');
-        let i = 0;
-        function escribir() {
-            if (i < texto.length) {
-                elemento.innerHTML += texto.charAt(i);
-                i++;
-                setTimeout(escribir, velocidad);
-            } else {
-                elemento.classList.remove('texto-escribiendo');
-            }
-        }
-        escribir();
-    }
-
-    function cambiarDiapositiva(direccion) {
-        document.getElementById(`d${diapositivaActual + 1}`).classList.remove('activa');
-        diapositivaActual += direccion;
-        if (diapositivaActual < 0) diapositivaActual = 0;
-        if (diapositivaActual >= totalDiapositivas) diapositivaActual = totalDiapositivas - 1;
-        document.getElementById(`d${diapositivaActual + 1}`).classList.add('activa');
-        
-        switch(diapositivaActual) {
-            case 0: escribirTexto('texto-bienvenida', textos.bienvenida); break;
-            case 1: escribirTexto('texto-fecha', textos.fecha); actualizarCuenta(); break;
-            case 2: escribirTexto('texto-lugar', textos.lugar); break;
-            case 3: escribirTexto('texto-vestimenta', textos.vestimenta); break;
-            case 4: escribirTexto('texto-cariño', textos.cariño); break;
-            case 5: escribirTexto('texto-itinerario', textos.itinerario); break;
-            case 6: escribirTexto('texto-regalos', textos.regalos); break;
-        }
-    }
-
-    const musica = document.getElementById('musica');
-    const btnMusica = document.getElementById('btnMusica');
-    musica.volume = 0.35;
-
-    btnMusica.addEventListener('click', function() {
-        musica.play().then(() => {
-            btnMusica.textContent = '🎵 Pausar música';
-            btnMusica.classList.add('encendido');
-        }).catch(error => {
-            alert('⚠️ No se pudo reproducir. Asegúrate de subir el archivo de música a tu repositorio.');
-        });
-    });
-
+    // Cuenta regresiva
     function actualizarCuenta() {
         const evento = new Date('2027-06-16T19:00:00');
         const hoy = new Date();
@@ -581,25 +279,18 @@
         if (diff > 0) {
             const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
             document.getElementById('cuenta').textContent = `⏰ Faltan ${dias} días para mi gran día ✨`;
-        } else if (diff <= 0 && diff > -86400000) {
-            document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
         } else {
-            document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
+            document.getElementById('cuenta').textContent = '🎉 ¡Gracias por ser parte de mi historia!';
         }
     }
 
+    // Formulario
     const form = document.querySelector('form');
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        setTimeout(() => {
-            document.getElementById('gracias').style.display = 'block';
-            form.reset();
-        }, 600);
+        document.getElementById('gracias').style.display = 'block';
+        form.reset();
     });
-
-    window.onload = function() {
-        escribirTexto('texto-bienvenida', textos.bienvenida);
-    };
 </script>
 
 </body>
