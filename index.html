@@ -108,7 +108,7 @@ y quiero que tú estés ahí conmigo.</p>
         
         <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
         <audio id="musica" loop preload="auto">
-            <source src="./Chayanne - Tiempo De Vals Video Oficial.mp3" type="audio/mpeg">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
             Tu navegador no soporta audio.
         
     </div>
@@ -199,7 +199,7 @@ con mucho cariño se recibirá. 💖</p>
 </div>
 
 <script>
-    // Música
+    // Música con enlace externo confiable
     const musica = document.getElementById('musica');
     const btnMusica = document.getElementById('btnMusica');
     musica.volume = 0.35;
@@ -209,7 +209,7 @@ con mucho cariño se recibirá. 💖</p>
             btnMusica.textContent = '🎵 Pausar música';
             btnMusica.classList.add('encendido');
         }).catch(error => {
-            alert('⚠️ No se pudo reproducir. Verifica que el archivo de música esté subido.');
+            alert('⚠️ No se pudo reproducir. Intenta nuevamente.');
         });
     });
 
@@ -243,4 +243,5 @@ con mucho cariño se recibirá. 💖</p>
 
 </body>
 </html>
+
 
