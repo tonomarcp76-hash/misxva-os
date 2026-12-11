@@ -83,7 +83,8 @@
         
         <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
         <audio id="musica" loop preload="auto">
-            <source src="Chayanne - Tiempo De Vals Video Oficial.mp3" type="audio/mpeg">
+            <source src="tiempo-de-vals.mp3" type="audio/mpeg">
+            Tu navegador no soporta audio.
         
     </div>
 
@@ -109,7 +110,7 @@
             C. Hidalgo No. 23, Col. Belem<br>
             C.P. 56050, Papalotla<br>
             Estado de México<br><br>
-            <a href="https://www.google.com.mx/maps/place/Sal%C3%B3n+de+Exposiciones+Municipal/@19.5650801,-98.8592286,17z/data=!4m10!1m2!2m1!1scentro+de+convenciones+papalotla!3m6!1s0x85d1e99ce8797f59:0x878f456a79fe6e8f!8m2!3d19.5657485!4d-98.8562118!15sCiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYVoiIiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYZIBC2V2ZW50X3ZlbnVlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ4YVpsZ3lkek5hZWxwSVpXMTNNMkp0VG5OUk1XTXdXak5vUjJKSVl4QULgAQD6AQQIABBG!16s%2Fg%2F11m9mv8xxr?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank">🗺️ Ver en Google Maps</a>
+            <a href="https://www.google.com.mx/maps/place/Sal%C3%B3n+de+Exposiciones+Municipal/@19.5650801,-98.8592286,17z/data=!4m10!1m2!2m1!1scentro+de+convenciones+papalotla!3m6!1s0x85d1e99ce8797f59:0x878f456a79fe6e8f!8m2!3d19.5657485!4d-98.8562118!15sCiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYVoiIiBjZW50cm8gZGUgY29udmVuY2lvbmVzIHBhcGFsb3RsYZIBC2V2ZW50X3ZlbnVlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ4YVpsZ3lkek5hZWxwSVpXMTNNMkp0VG5OUk1XTXdXak5vUjJKSVl4QULgAQD6AQQIABBG!16s%2Fg%2F11m9mv8xxr?entry=ttu" target="_blank">🗺️ Ver en Google Maps</a>
         </p>
         <div class="decoracion">🌸✨🌸</div>
     </div>
@@ -197,7 +198,7 @@
             btnMusica.textContent = '🎵 Pausar música';
             btnMusica.classList.add('encendido');
         }).catch(error => {
-            alert('Da clic primero en cualquier parte de la página y vuelve a intentarlo');
+            alert('⚠️ No se pudo reproducir. Asegúrate de haber subido el archivo "tiempo-de-vals.mp3" a tu repositorio.');
         });
     });
 
@@ -233,3 +234,4 @@
 
 </body>
 </html>
+
