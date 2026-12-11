@@ -82,8 +82,8 @@
         <p class="texto">Estás invitada/o a celebrar<br>este momento tan especial</p>
         
         <button class="boton-musica" id="btnMusica">🎵 Reproducir música</button>
-        <audio id="musica" loop>
-            <source src="https://tonomarcp76-hash.github.io/misxva-os/surprise_media-moonlit-reed-waltz-581595.mp3" type="audio/mpeg">
+        <audio id="musica" loop preload="auto">
+            <source src="Chayanne - Tiempo De Vals Video Oficial.mp3" type="audio/mpeg">
         
     </div>
 
@@ -193,22 +193,18 @@
     musica.volume = 0.35;
 
     btnMusica.addEventListener('click', function() {
-        if (musica.paused) {
-            musica.play();
+        musica.play().then(() => {
             btnMusica.textContent = '🎵 Pausar música';
             btnMusica.classList.add('encendido');
-        } else {
-            musica.pause();
-            btnMusica.textContent = '🎵 Reproducir música';
-            btnMusica.classList.remove('encendido');
-        }
+        }).catch(error => {
+            alert('Da clic primero en cualquier parte de la página y vuelve a intentarlo');
+        });
     });
 
     // ✅ Cuenta regresiva que se calcula automáticamente
     function actualizarCuenta() {
         const evento = new Date('2027-06-19T19:00:00');
         const hoy = new Date();
-        // Reseteamos la hora de hoy a medianoche para contar días completos
         const hoyMedianoche = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
         const eventoMedianoche = new Date(evento.getFullYear(), evento.getMonth(), evento.getDate());
         const diff = eventoMedianoche - hoyMedianoche;
@@ -231,10 +227,7 @@
         }, 600);
     });
 
-    // Calcula al cargar la página
     actualizarCuenta();
-    
-    // ✅ Actualiza cada hora por si alguien deja la página abierta
     setInterval(actualizarCuenta, 3600000);
 </script>
 
