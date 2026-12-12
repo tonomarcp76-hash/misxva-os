@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -292,7 +292,7 @@
 </div>
 
 <audio id="musica" loop preload="auto">
-    <source src="https://raw.githubusercontent.com/tonomarcp76-hash/misxva-os/main/Chayanne%20-%20Tiempo%20De%20Vals%20Video%20Oficial.mp3">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 
 
 <script>
@@ -415,6 +415,20 @@
             document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
         }
     }
+    actualizarCuenta();
+
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        setTimeout(() => {
+            document.getElementById('gracias').style.display = 'block';
+            form.reset();
+        }, 600);
+    });
+</script>
+
+</body>
+    };
     actualizarCuenta();
 
     const form = document.querySelector('form');
