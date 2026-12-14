@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -27,9 +27,7 @@
             50% { opacity: 0; }
         }
 
-        /* ------------------------------
-           SOBRE DE APERTURA
-        ------------------------------ */
+        /* SOBRE DE APERTURA */
         .sobre-apertura {
             position: fixed;
             top: 0;
@@ -291,9 +289,10 @@
 
 </div>
 
+<!-- 🎵 MÚSICA — Sube tu canción a GitHub y usa ese enlace aquí -->
 <audio id="musica" loop preload="auto">
-    <source src="https://firebasestorage.googleapis.com/v0/b/mis-xv-myrna-a3ccc.appspot.com/o/Chayanne%20-%20Tiempo%20De%20Vals%20Video%20Oficial.mp3?alt=media&token=72e1b1bc-72e2-4a99-a670-55a74158ad90" type="audio/mpeg">
-
+    <source src="AQUÍ_PONES_TU_ENLACE_DE_GITHUB.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
 
 
 <script>
@@ -391,7 +390,14 @@
         sobre.classList.add('oculto');
         setTimeout(() => {
             contenido.classList.add('visible');
-            musica.play().catch(e => console.log('Espera un clic para la música'));
+            
+            // Intentar reproducir música al abrir
+            const intentarReproducir = () => {
+                musica.play().catch(e => {
+                    console.log('El usuario debe hacer clic primero para reproducir');
+                });
+            };
+            intentarReproducir();
             
             async function iniciarAnimacion() {
                 for (let i = 0; i < secciones.length; i++) {
@@ -413,35 +419,22 @@
         } else if (diff <= 0 && diff > -86400000) {
             document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
         } else {
-            document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
-        }
+            document.getElementById('cuenta').textContent = '✨ ¡
     }
-    actualizarCuenta();
+}
+actualizarCuenta();
 
-    const form = document.querySelector('form');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        setTimeout(() => {
-            document.getElementById('gracias').style.display = 'block';
-            form.reset();
-        }, 600);
-    });
-</script>
-
-</body>
-    };
-    actualizarCuenta();
-
-    const form = document.querySelector('form');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        setTimeout(() => {
-            document.getElementById('gracias').style.display = 'block';
-            form.reset();
-        }, 600);
-    });
+const form = document.querySelector('form');
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    setTimeout(() => {
+        document.getElementById('gracias').style.display = 'block';
+        form.reset();
+    }, 600);
+});
 </script>
 
 </body>
 </html>
+
 
