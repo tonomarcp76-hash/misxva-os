@@ -199,6 +199,25 @@
             font-size: 0.95rem;
         }
         .mensaje { margin-top: 1rem; color: #16a34a; text-align: center; font-weight: 500; display: none; font-size: 0.95rem; }
+        
+        /* Botón de música */
+        .btn-musica {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 998;
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+        }
+        .btn-musica.oculto {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -289,16 +308,24 @@
 
 </div>
 
-<!-- 🎵 MÚSICA -->
+<!-- 🎵 BOTÓN DE MÚSICA -->
+<button id="btnMusica" class="btn-musica">🎵 Reproducir música</button>
+
 <audio id="musica" loop preload="auto">
-    <audio id="musica" loop preload="auto">
-    <source src="https://raw.githubusercontent.com/tonomarcp76-hash/misxva-os/main/Chayanne%20-%20Tiempo%20De%20Vals%20Video%20Oficial.mp3" type="audio/mpeg">
-        
+    <source src="Chayanne - Tiempo De Vals Video Oficial.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
 
 
 <script>
     const musica = document.getElementById('musica');
+    const btnMusica = document.getElementById('btnMusica');
     musica.volume = 0.35;
+
+    // Botón para reproducir música
+    btnMusica.addEventListener('click', function() {
+        musica.play();
+        this.classList.add('oculto');
+    });
 
     const sobre = document.getElementById('sobre');
     const contenido = document.getElementById('contenido');
@@ -387,7 +414,6 @@
         sobre.classList.add('oculto');
         setTimeout(() => {
             contenido.classList.add('visible');
-            musica.play().catch(e => console.log('Espera un clic para la música'));
             
             async function iniciarAnimacion() {
                 for (let i = 0; i < secciones.length; i++) {
@@ -409,7 +435,8 @@
         } else if (diff <= 0 && diff > -86400000) {
             document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
         } else {
-            document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
+            document.getElementById('cu
+document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
         }
     }
     actualizarCuenta();
