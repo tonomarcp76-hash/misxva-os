@@ -12,7 +12,6 @@
             background: linear-gradient(135deg, #fff8f0, #f8edd9);
         }
 
-        /* Cursor parpadeante */
         .cursor {
             display: inline-block;
             width: 2px;
@@ -27,7 +26,6 @@
             50% { opacity: 0; }
         }
 
-        /* SOBRE DE APERTURA */
         .sobre-apertura {
             position: fixed;
             top: 0;
@@ -102,7 +100,7 @@
         .btn-abrir {
             background: transparent;
             color: #b8860b;
-            border: 1px solid #d4af37;
+            border: 2px solid #d4af37;
             font-size: 1rem;
             letter-spacing: 3px;
             cursor: pointer;
@@ -156,7 +154,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(255, 253, 245, 0.82);
+            background: rgba(255, 253, 245, 0.85);
             z-index: 1;
         }
 
@@ -199,8 +197,7 @@
             font-size: 0.95rem;
         }
         .mensaje { margin-top: 1rem; color: #16a34a; text-align: center; font-weight: 500; display: none; font-size: 0.95rem; }
-        
-        /* Botón de música */
+
         .btn-musica {
             position: fixed;
             bottom: 20px;
@@ -215,14 +212,11 @@
             z-index: 998;
             box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
         }
-        .btn-musica.oculto {
-            display: none;
-        }
+        .btn-musica.oculto { display: none; }
     </style>
 </head>
 <body>
 
-<!-- 📩 SOBRE DE APERTURA -->
 <div class="sobre-apertura" id="sobre">
     <h1>¡MIS XV!</h1>
     <h2>Lyn</h2>
@@ -236,7 +230,6 @@
     <button class="btn-abrir" id="btnAbrir">ABRIR INVITACIÓN</button>
 </div>
 
-<!-- 💖 CONTENIDO DE LA INVITACIÓN -->
 <div class="contenedor" id="contenido">
 
     <div class="seccion" id="sec1">
@@ -308,7 +301,6 @@
 
 </div>
 
-<!-- 🎵 BOTÓN DE MÚSICA -->
 <button id="btnMusica" class="btn-musica">🎵 Reproducir música</button>
 
 <audio id="musica" loop preload="auto">
@@ -321,7 +313,6 @@
     const btnMusica = document.getElementById('btnMusica');
     musica.volume = 0.35;
 
-    // Botón para reproducir música
     btnMusica.addEventListener('click', function() {
         musica.play();
         this.classList.add('oculto');
@@ -334,39 +325,14 @@
     const velocidad = 40;
 
     const secciones = [
-        {
-            h1: '¡Estás Invitad@!',
-            h2: 'Mis XV Años — Myrna',
-            texto: '¡Hola! Soy Myrna Lyn.\nEl próximo 19 de junio de 2027\ncumpliré 15 años de vida,\ny quiero que tú estés ahí conmigo.'
-        },
-        {
-            h1: '📅 La Fecha',
-            texto: '📅 Fecha: 19 de Junio de 2027\n⛪ Misa: 6:00 PM\n🎉 Celebración: 7:00 PM'
-        },
-        {
-            h1: '¿Dónde nos vemos?',
-            texto: '📍 Salón de Exposiciones Municipal\nC. Hidalgo No. 23, Col. Belem\nPapalotla, Estado de México'
-        },
-        {
-            h1: 'Código de Vestimenta',
-            texto: '👗 Elegante Formal\n\nAgradecemos no usar colores crema ni beigue.\n\n✨ Tu mejor sonrisa también cuenta'
-        },
-        {
-            h1: 'Con todo mi cariño',
-            texto: 'Gracias a Marco Morales, Diana Alonzo y Lourdes, Miguel Angel.\n¡Cada uno de ustedes hace esto especial para mí! 💖'
-        },
-        {
-            h1: 'El Programa',
-            texto: '⛪ 6:00 PM — Santa Misa\n📸 6:45 PM — Sesión de Fotos\n🎉 7:00 PM — Inicio de la Celebración\n🎂 8:30 PM — Pastel'
-        },
-        {
-            h1: 'Mesa de Regalos',
-            texto: 'Tu presencia es el regalo más valioso para mí.\nSin embargo, si deseas obsequiarme algo,\ncon mucho cariño se recibirá. 💖'
-        },
-        {
-            h1: '¿Podrás asistir?',
-            h2: 'Confirma tu presencia'
-        }
+        { h1: '¡Estás Invitad@!', h2: 'Mis XV Años — Myrna', texto: '¡Hola! Soy Myrna Lyn.\\nEl próximo 19 de junio de 2027\\ncumpliré 15 años de vida,\\ny quiero que tú estés ahí conmigo.' },
+        { h1: '📅 La Fecha', texto: '📅 Fecha: 19 de Junio de 2027\\n⛪ Misa: 6:00 PM\\n🎉 Celebración: 7:00 PM' },
+        { h1: '¿Dónde nos vemos?', texto: '📍 Salón de Exposiciones Municipal\\nC. Hidalgo No. 23, Col. Belem\\nPapalotla, Estado de México' },
+        { h1: 'Código de Vestimenta', texto: '👗 Elegante Formal\\n\\nAgradecemos no usar colores crema ni beigue.\\n\\n✨ Tu mejor sonrisa también cuenta' },
+        { h1: 'Con todo mi cariño', texto: 'Gracias a Marco Morales, Diana Alonzo y Lourdes, Miguel Angel.\\n¡Cada uno de ustedes hace esto especial para mí! 💖' },
+        { h1: 'El Programa', texto: '⛪ 6:00 PM — Santa Misa\\n📸 6:45 PM — Sesión de Fotos\\n🎉 7:00 PM — Inicio de la Celebración\\n🎂 8:30 PM — Pastel' },
+        { h1: 'Mesa de Regalos', texto: 'Tu presencia es el regalo más valioso para mí.\\nSin embargo, si deseas obsequiarme algo,\\ncon mucho cariño se recibirá. 💖' },
+        { h1: '¿Podrás asistir?', h2: 'Confirma tu presencia', texto: '' }
     ];
 
     function escribirTexto(elemento, texto, i = 0, callback) {
@@ -435,8 +401,7 @@
         } else if (diff <= 0 && diff > -86400000) {
             document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
         } else {
-            document.getElementById('cu
-document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
+            document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
         }
     }
     actualizarCuenta();
@@ -453,6 +418,4 @@ document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de 
 
 </body>
 </html>
-
-
 
