@@ -289,9 +289,9 @@
 
 </div>
 
-<!-- 🎵 MÚSICA — Sube tu canción a GitHub y usa ese enlace aquí -->
+<!-- 🎵 MÚSICA -->
 <audio id="musica" loop preload="auto">
-    <source src="AQUÍ_PONES_TU_ENLACE_DE_GITHUB.mp3" type="audio/mpeg">
+    <source src="Chayanne - Tiempo De Vals Video Oficial.mp3" type="audio/mpeg">
     Tu navegador no soporta audio.
 
 
@@ -303,10 +303,8 @@
     const contenido = document.getElementById('contenido');
     const btnAbrir = document.getElementById('btnAbrir');
 
-    // VELOCIDAD DE ESCRITURA (ms por letra)
     const velocidad = 40;
 
-    // CONTENIDO DE CADA SECCIÓN
     const secciones = [
         {
             h1: '¡Estás Invitad@!',
@@ -343,7 +341,6 @@
         }
     ];
 
-    // FUNCIÓN DE ESCRITURA PROGRESIVA
     function escribirTexto(elemento, texto, i = 0, callback) {
         if (i === 0) elemento.innerHTML = '';
         if (i < texto.length) {
@@ -355,7 +352,6 @@
         }
     }
 
-    // MOSTRAR Y ANIMAR SECCIÓN
     function animarSeccion(indice, retardo = 800) {
         return new Promise(resolve => {
             const sec = document.getElementById(`sec${indice + 1}`);
@@ -390,14 +386,7 @@
         sobre.classList.add('oculto');
         setTimeout(() => {
             contenido.classList.add('visible');
-            
-            // Intentar reproducir música al abrir
-            const intentarReproducir = () => {
-                musica.play().catch(e => {
-                    console.log('El usuario debe hacer clic primero para reproducir');
-                });
-            };
-            intentarReproducir();
+            musica.play().catch(e => console.log('Espera un clic para la música'));
             
             async function iniciarAnimacion() {
                 for (let i = 0; i < secciones.length; i++) {
@@ -419,22 +408,23 @@
         } else if (diff <= 0 && diff > -86400000) {
             document.getElementById('cuenta').textContent = '🎉 ¡Hoy es el gran día!';
         } else {
-            document.getElementById('cuenta').textContent = '✨ ¡
+            document.getElementById('cuenta').textContent = '✨ ¡Gracias por ser parte de mi historia!';
+        }
     }
-}
-actualizarCuenta();
+    actualizarCuenta();
 
-const form = document.querySelector('form');
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    setTimeout(() => {
-        document.getElementById('gracias').style.display = 'block';
-        form.reset();
-    }, 600);
-});
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        setTimeout(() => {
+            document.getElementById('gracias').style.display = 'block';
+            form.reset();
+        }, 600);
+    });
 </script>
 
 </body>
 </html>
+
 
 
